@@ -1,0 +1,99 @@
+<!-- server/views/display.ejs -->
+<!-- 最终展示表白内容的页面 -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <%- include('partials/head', {title: title}); %>
+    <style>
+        body {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .display-container {
+            width: 100%;
+            padding: 20px;
+            background: transparent;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .display-container h1 {
+            font-size: 2.2em;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .message-card {
+            background: #fff9c4;
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 20px;
+            text-align: center;
+        }
+        .message-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .message-card p {
+            font-size: 21px;
+            margin: 25px 0;
+            line-height: 1.8;
+            color: #444;
+        }
+        .message-card .names {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d32f2f;
+            margin: 20px 0;
+        }
+        .message-card small {
+            color: #888;
+            font-size: 15px;
+        }
+        
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="display-container">
+        <div class="container">
+            <h1>💌 一份来自 <%= submission.fromName %> 的表白</h1>
+            <div class="message-card">
+                <div class="names">
+                    To: <%= submission.toName %>
+                </div>
+                <img src="<%= submission.imagePath %>" alt="表白配图">
+                <p><%= submission.message %></p>
+                <div class="names">
+                    From: <%= submission.fromName %>
+                </div>
+                <p><small>创建于 <%= submission.createdAt.toLocaleString('zh-CN') %></small></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+# 所有子目录中的node_modules
+**/node_modules
+server/public/uploads
+md.md
